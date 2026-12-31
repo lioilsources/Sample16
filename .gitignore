@@ -24,3 +24,18 @@ smpl16/android/local.properties
 smpl16/android/key.properties
 *.keystore
 *.jks
+# devconv:start
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+key.properties
+.claude/settings.local.json
+CLAUDE.local.md
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+lib/**/secrets.dart
+# devconv:end
