@@ -1,39 +1,31 @@
-# Sample16 — CLAUDE.md
+# Sample16
 
-## Overview
+## Účel
+SMPL-16: mobilní sampler se 16 pady (Flutter, iOS a Android). Samply se nahrávají mikrofonem nebo importují ze souborů, každý slot má pitch, rychlost a ořez; přehrávání přes `flutter_soloud`.
 
-Flutter 16-slot mobile sampler app (`smpl16`). Load audio samples into 16 pads, trigger them with touch, adjust per-pad settings.
-
-Flutter app lives in `smpl16/` subdirectory.
-
-## Commands
-
-```bash
+## Build a test
+Flutter projekt je v `smpl16/`:
+```
 cd smpl16
 flutter pub get
-flutter run -d ios
-flutter run -d android
-flutter build ios
-flutter build apk
-flutter analyze
+flutter analyze --no-fatal-infos   # gate (CI)
+flutter test                       # gate (CI)
+flutter run -d <device>
+SCREENSHOT_DIR=<dir> SCREENSHOT_FONT_DIR=<dir s DejaVuSansMono> flutter test test/screenshots_test.dart   # store screenshoty z widgetů
 ```
+CI: `.github/workflows/ci.yml`; release `release-ios.yml` a `release-android.yml`.
 
-## Structure
+## Mapa
+- `smpl16/lib/models/` `SampleSlot`. `providers/` Riverpod (sampler, playback, recording).
+- `smpl16/lib/services/` `AudioEngine` (soloud), `RecorderService`, `FileService`, `WaveformService`.
+- `smpl16/lib/screens/` hlavní mřížka padů, nahrávání, editor slotu. `widgets/` pad, transport, waveform, slidery.
+- `smpl16/lib/theme/` průmyslové tmavé téma. Persistence slotů v Hive.
+- `smpl16/assets/icon/` zdroje ikony (`dart run flutter_launcher_icons`).
+- `prototype/smpl16.html` webový prototyp (reference), `Prompts/00-PLAN-init.md` původní plán.
 
-```
-smpl16/lib/
-├── main.dart
-├── app.dart                 # App root
-├── models/                  # Sample, pad state models
-├── providers/               # State management
-├── screens/                 # Main pad grid screen, settings
-├── services/                # Audio engine (just_audio or similar)
-├── theme/                   # Visual theme
-└── widgets/                 # Pad widget, waveform display
-```
+## Invarianty
+- Bundle id `com.ol1n.smpl16`; Flutter a Android toolchain jsou pinované v CI (Flutter 3.50.x).
+- Screenshot test se bez `SCREENSHOT_DIR` přeskočí, takže `flutter test` v CI běží bez fontů.
 
-## Notes
-
-- Prototype reference material in `prototype/`
-- 16 pads arranged in grid, each mapped to a sample file
-- Audio: low-latency playback via platform audio API
+## Kam dál
+`smpl16/README.md`, `Prompts/00-PLAN-init.md` (zastaralý checklist; funkce v kódu hotové).
